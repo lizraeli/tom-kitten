@@ -1,0 +1,106 @@
+#app[data-book='tom-kitten'] {
+  line-height: 1.2;
+}
+
+/* --- Text treatments --- */
+
+#app[data-book='tom-kitten'].text-eye {
+  text-shadow: 0 0 10px #000;
+}
+
+#app[data-book='tom-kitten'].text-recaptured .beat-text {
+  color: #fff;
+  background: #000;
+}
+
+#app[data-book='tom-kitten'].card-agassiz {
+  font-style: italic;
+}
+
+/* --- Inline markup classes (used in beat HTML) --- */
+
+#app[data-book='tom-kitten'] .invisible {
+  visibility: hidden;
+}
+
+/* --- End screen --- */
+
+#app[data-book='tom-kitten'].card-showcursor {
+  cursor: default;
+}
+
+#app[data-book='tom-kitten'] button {
+  display: inline-block;
+  width: auto;
+  margin-top: 1.5rem;
+  padding: 0.5em 1em;
+  font-family: inherit;
+  font-style: italic;
+  font-size: 1.5em;
+  text-align: center;
+  background: transparent;
+  border: none;
+  border-radius: 0px;
+  color: inherit;
+  cursor: pointer;
+}
+
+#app[data-book='tom-kitten'] .colophon {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  line-height: 0.8rem;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 1024px) {
+  #app[data-book='tom-kitten'] .colophon {
+    margin-left: auto;
+    margin-right: auto;
+    width: 25vw;
+  }
+}
+
+/* --- Opening / cover screen --- */
+
+#app[data-book='tom-kitten'] .opening {
+  line-height: 1.5;
+}
+
+#app[data-book='tom-kitten'] .opening > div {
+  margin-bottom: 1rem;
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+}
+
+#app[data-book='tom-kitten'] .opening > .opening-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+#app[data-book='tom-kitten'] .opening-lead {
+  font-size: clamp(1.15rem, 4vw, 1.4rem);
+}
+
+#app[data-book='tom-kitten'] .opening-meta {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
+  font-size: 0.95rem;
+}
+
+#app[data-book='tom-kitten'] .opening-meta-row {
+  display: flex;
+  gap: 1rem;
+  padding: 0.3rem 0;
+}
+
+#app[data-book='tom-kitten'] .opening-meta-label {
+  flex: 0 0 9rem;
+  text-align: right;
+  opacity: 0.6;
+}
+
+#app[data-book='tom-kitten'] .opening-meta-value {
+  flex: 1 1 auto;
+}

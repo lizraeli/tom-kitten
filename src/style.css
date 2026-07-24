@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+  color-scheme: only light;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Vollkorn', Georgia, serif;
+  cursor: default;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.beat-main {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  cursor: default;
+  padding-top: 10vh;
+  padding-bottom: 10vh;
+}
+
+/* Vertical alignment variants */
+#app[data-vertical-align='top'] .beat-main {
+  justify-content: flex-start;
+  padding-top: 10vh;
+}
+
+@media (max-width: 480px) {
+  #app[data-vertical-align='top'] .beat-main {
+    padding-top: 5vh;
+  }
+}
+
+#app[data-vertical-align='top-center'] .beat-main {
+  justify-content: flex-start;
+  padding-top: 40vh;
+}
+
+@media (max-width: 480px) {
+  #app[data-vertical-align='top-center'] .beat-main {
+    padding-top: 40vh;
+  }
+}
+
+#app[data-vertical-align='top'] .beat-text,
+#app[data-vertical-align='top-center'] .beat-text {
+  margin-block: 0;
+}
+
+@media (max-width: 480px) {
+  .beat-main {
+    padding-left: 15%;
+    padding-right: 15%;
+  }
+}
+
+#app[data-text-align='center'] .beat-main {
+  padding-left: 5%;
+  padding-right: 5%;
+}
+
+#app[data-text-align='left'] .beat-main {
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+#app[data-text-align='center-left'] .beat-main {
+  padding-left: 30%;
+  padding-right: 30%;
+}
+
+@media (max-width: 480px) {
+  #app[data-text-align='center'] .beat-main {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  #app[data-text-align='center-left'] .beat-main {
+    padding-left: 15%;
+    padding-right: 15%;
+  }
+}
+
+.beat-text {
+  view-transition-name: beat-text;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Text alignment variants */
+#app[data-text-align='center'] .beat-text {
+  text-align: center;
+  width: 100%;
+}
+
+#app[data-text-align='left'] .beat-text {
+  text-align: left;
+}
+
+/* Content layout variants — constrain and center the text container */
+#app[data-content-layout='block'] .beat-text {
+  width: 100%;
+  max-width: 75vw;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#app[data-content-layout='eye-block'] .beat-text {
+  width: 100%;
+  max-width: 70vw;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 1024px) {
+  #app[data-content-layout='block'] .beat-text {
+    max-width: 50vw;
+  }
+
+  #app[data-content-layout='eye-block'] .beat-text {
+    max-width: 45vw;
+  }
+}
+
+.beat-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.beat-text {
+  position: relative;
+  max-width: 100%;
+  margin-block: auto;
+}
+
+.beat-block:last-child {
+  margin-bottom: 0;
+}
+
+.beat-block--pending {
+  visibility: hidden;
+}
+
+.beat-line {
+  line-height: 1.5;
+}
+
+/* Media */
+.beat-media--background {
+  view-transition-name: beat-media;
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  height: auto;
+  margin: auto;
+  z-index: 1;
+  opacity: 0.8;
+}
+
+.beat-media--overlay {
+  inset: 0;
+
+  object-fit: cover;
+  z-index: 2;
+}
+
+.inline-image {
+  object-fit: contain;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+  opacity: 0.8;
+}
+/* Forward navigation */
+
+@keyframes slide-out-top {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes slide-in-top {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-out-bottom {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide-in-bottom {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-out-left {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(-100%);
+    opacity: 0.85;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Back navigation */
+
+@keyframes slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(beat-text),
+  ::view-transition-new(beat-text) {
+    animation-duration: 0s;
+  }
+
+  ::view-transition-group(beat-text),
+  ::view-transition-image-pair(beat-text) {
+    animation-duration: 0s;
+  }
+
+  ::view-transition-group(beat-background),
+  ::view-transition-image-pair(beat-background),
+  ::view-transition-old(beat-background),
+  ::view-transition-new(beat-background) {
+    animation-duration: 0.5s;
+  }
+
+  ::view-transition-group(beat-media),
+  ::view-transition-image-pair(beat-media) {
+    animation-duration: 0s;
+  }
+
+  ::view-transition-old(beat-media) {
+    animation-duration: 0s;
+  }
+
+  ::view-transition-old(book-footer),
+  ::view-transition-new(book-footer),
+  ::view-transition-old(beat-page),
+  ::view-transition-new(beat-page) {
+    animation-duration: 0s;
+  }
+
+  ::view-transition-old(beat-media),
+  ::view-transition-new(beat-media) {
+    animation-duration: 0.5s;
+  }
+}
+
+/* Fade in on first beat */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#app.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+/* Restart / start buttons */
+.restart-btn,
+.start-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.5em 1.2em;
+  font-family: 'Vollkorn', Georgia, serif;
+  font-size: 1rem;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.restart-btn:hover,
+.start-btn:hover {
+  opacity: 1;
+}
+
+.restart-btn:focus-visible,
+.start-btn:focus-visible {
+  outline: 1px solid currentColor;
+  /* outline-offset: 2px; */
+}
+
+/* Opening / cover screen */
+.opening {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10vh 8vw;
+  text-align: left;
+}
+
+.opening a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.opening a:hover {
+  text-decoration: underline;
+}
+
+#app[data-opening] {
+  cursor: default;
+}
+
+#app[data-opening] .book-footer {
+  display: none;
+}
+
+.book-footer {
+  view-transition-name: book-footer;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 7;
+  padding: 1rem 1.5rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -1px 8px rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+  color: black;
+}
+
+.beat-page {
+  view-transition-name: beat-page;
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.book-title {
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.5;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.book-title:hover {
+  opacity: 0.85;
+}
+
+/* Edge navigation zones */
+.nav-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.nav-zone--prev {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 1.25rem;
+}
+
+.nav-zone--next {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 1.25rem;
+}
+
+.nav-zone__arrow {
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+  color: currentColor;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav-zone:hover .nav-zone__arrow {
+  opacity: 0.3;
+}
+
+#app[data-opening] .nav-zone {
+  pointer-events: none;
+  visibility: hidden;
+}
