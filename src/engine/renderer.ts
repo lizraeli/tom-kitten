@@ -267,7 +267,7 @@ export function createRenderer({ container, book }: RendererOptions) {
 
     if (block.bottom > port.bottom) {
       lastBlock.scrollIntoView({
-        block: 'end',
+        block: 'start',
         behavior: prefersReducedMotion() ? 'instant' : 'smooth',
       });
     }
