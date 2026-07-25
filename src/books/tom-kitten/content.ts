@@ -189,6 +189,18 @@ const book: Book = {
       id: 5,
       text: [
         {
+          lines: ['First she scrubbed their faces (this one is Moppet).'],
+          size: 'lg',
+        },
+        {
+          lines: [
+            html.img({
+              src: 'tom12.png',
+              className: 'inline-image',
+            }),
+          ],
+        },
+        {
           lines: ['Then she brushed their fur, (this one is Mittens).'],
           size: 'lg',
         },
@@ -203,13 +215,38 @@ const book: Book = {
       ],
       background: 'floralwhite',
       color: 'black',
-      transition: 'replace',
+      transition: 'append',
+      appendTo: 'new-block',
       textAlign: 'left',
       verticalAlign: 'top',
     },
     {
       id: 6,
       text: [
+        {
+          lines: ['First she scrubbed their faces (this one is Moppet).'],
+          size: 'lg',
+        },
+        {
+          lines: [
+            html.img({
+              src: 'tom12.png',
+              className: 'inline-image',
+            }),
+          ],
+        },
+        {
+          lines: ['Then she brushed their fur, (this one is Mittens).'],
+          size: 'lg',
+        },
+        {
+          lines: [
+            html.img({
+              src: 'tom15.png',
+              className: 'inline-image',
+            }),
+          ],
+        },
         {
           lines: [
             'Then she combed their tails and whiskers (this is Tom Kitten).',
@@ -228,13 +265,38 @@ const book: Book = {
       ],
       background: 'floralwhite',
       color: 'black',
-      transition: 'replace',
+      transition: 'append',
+      appendTo: 'new-block',
       textAlign: 'left',
       verticalAlign: 'top',
     },
     {
       id: 6.1,
       text: [
+        {
+          lines: ['First she scrubbed their faces (this one is Moppet).'],
+          size: 'lg',
+        },
+        {
+          lines: [
+            html.img({
+              src: 'tom12.png',
+              className: 'inline-image',
+            }),
+          ],
+        },
+        {
+          lines: ['Then she brushed their fur, (this one is Mittens).'],
+          size: 'lg',
+        },
+        {
+          lines: [
+            html.img({
+              src: 'tom15.png',
+              className: 'inline-image',
+            }),
+          ],
+        },
         {
           lines: [
             'Then she combed their tails and whiskers (this is Tom Kitten).',
@@ -258,6 +320,7 @@ const book: Book = {
       background: 'floralwhite',
       color: 'black',
       transition: 'append',
+      appendTo: 'new-block',
       textAlign: 'left',
       verticalAlign: 'top',
     },
