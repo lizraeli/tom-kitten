@@ -6,6 +6,7 @@ export const opening = html.elements([
   html.div(`By Beatrix Potter`),
   html.img({
     src: 'tom04.png',
+    className: 'inline-image',
   }),
   html.div(`Frederick Warne & Co., 1907`),
   startButton('Begin Reading'),
